@@ -13,6 +13,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -34,8 +37,11 @@ import androidx.compose.remote.creation.compose.layout.RemoteColumn
 import androidx.compose.remote.creation.compose.layout.RemoteComposable
 import androidx.compose.remote.creation.compose.layout.RemoteText
 import androidx.compose.remote.creation.compose.modifier.RemoteModifier
+import androidx.compose.remote.creation.compose.modifier.background
+import androidx.compose.remote.creation.compose.modifier.fillMaxSize
 import androidx.compose.remote.creation.compose.modifier.fillMaxWidth
 import androidx.compose.remote.creation.compose.modifier.padding
+import androidx.compose.remote.creation.compose.state.RemoteColor
 import androidx.compose.remote.creation.compose.state.rdp
 import androidx.compose.remote.creation.compose.state.rememberNamedRemoteString
 import androidx.compose.remote.creation.compose.state.rs
@@ -115,8 +121,12 @@ private fun ReproUi() {
         RemoteDocumentPlayer(
             document = document,
             documentWidth = 360,
-            documentHeight = 200,
-            modifier = Modifier.fillMaxWidth(),
+            documentHeight = 240,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(240.dp)
+                .background(Color(0xFFEEF2FF))
+                .border(1.dp, Color(0xFF4F46E5)),
             debugMode = 0,
             init = { /* no-op */ },
             update = { player ->
@@ -136,14 +146,16 @@ private fun ReproUi() {
 @Composable
 private fun ReproScreen() {
     val userName = rememberNamedRemoteString("userName", defaultValue = "")
-    RemoteBox(modifier = RemoteModifier.fillMaxWidth().padding(12.rdp)) {
+    val ink = RemoteColor(Color(0xFF111111))
+    val muted = RemoteColor(Color(0xFF6B7280))
+    RemoteBox(modifier = RemoteModifier.fillMaxSize().padding(12.rdp)) {
         RemoteColumn {
-            RemoteText("(a) concat:".rs,                       fontSize = 14.rsp)
-            RemoteText("Hi, ".rs + userName,                   fontSize = 18.rsp)
-            RemoteText("(b) direct read:".rs,                  fontSize = 14.rsp)
-            RemoteText(userName,                               fontSize = 18.rsp)
-            RemoteText("(c) plain literal (control):".rs,      fontSize = 14.rsp)
-            RemoteText("Always visible".rs,                    fontSize = 18.rsp)
+            RemoteText("(a) concat:".rs,                  color = muted, fontSize = 14.rsp)
+            RemoteText("Hi, ".rs + userName,              color = ink,   fontSize = 18.rsp)
+            RemoteText("(b) direct read:".rs,             color = muted, fontSize = 14.rsp)
+            RemoteText(userName,                          color = ink,   fontSize = 18.rsp)
+            RemoteText("(c) plain literal (control):".rs, color = muted, fontSize = 14.rsp)
+            RemoteText("Always visible".rs,               color = ink,   fontSize = 18.rsp)
         }
     }
 }
