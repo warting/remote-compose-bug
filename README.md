@@ -25,17 +25,22 @@ on screen.
 
 ## Expected vs actual
 
-| | Expected after pushing `"Stefan"` | Actual on alpha09 |
+After tapping **Push "Stefan"**:
+
+| | Expected | Actual on alpha09 |
 |---|---|---|
-| `"Hi, ".rs + userName` | `Hi, Stefan` | empty |
-| `userName`             | `Stefan`     | empty |
-| `"Always visible"`     | `Always visible` | `Always visible` |
+| `"Hi, ".rs + userName` | `Hi, Stefan` | `Hi,` &nbsp; *(literal prefix only — slot value missing from the concat result)* |
+| `userName`             | `Stefan`     | *(nothing — empty row)* |
+| `"Always visible"`     | `Always visible` | ✅ `Always visible` |
+
+Toggling the button (push `"Stefan"` ↔ clear) does **not** change the
+rendered output at all. The slot value never appears.
 
 The slot is registered in the bytes (verified by hex-dumping the captured
 document — `USER:userName` named-string op + `TextData` default + `TextMerge`
 node referencing it). `setLocalString → setNamedStringOverride → overrideText`
 also traces cleanly through alpha09 source. So the override reaches the slot
-but doesn't propagate through the `TextMerge` to the rendered text.
+but doesn't propagate to either form of text node that consumes it.
 
 ## Run
 
